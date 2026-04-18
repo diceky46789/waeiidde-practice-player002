@@ -1,126 +1,53 @@
-* { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f3f6fb; color: #18212f; }
-body { min-height: 100vh; }
-.app { max-width: 920px; margin: 0 auto; padding: 8px; }
-.topbar { position: sticky; top: 0; z-index: 10; background: #f3f6fb; padding-bottom: 4px; }
-h1 { margin: 0 0 8px; font-size: 20px; }
-h2 { margin-top: 0; font-size: 18px; }
-.top-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-.tab-btn, button, input[type="file"]::file-selector-button {
-  border: 1px solid #cdd8ea; background: #fff; color: #18212f;
-  border-radius: 12px; padding: 7px 10px; font-size: 13px; cursor: pointer;
-}
-button.primary, .tab-btn.active { background: #2563eb; color: white; border-color: #2563eb; }
-button.ghost { background: transparent; }
-.small-btn { padding: 5px 8px; font-size: 12px; }
-.card { background: #fff; border-radius: 14px; box-shadow: 0 8px 24px rgba(26,45,74,.08); padding: 10px; margin-bottom: 8px; }
-.row { display: flex; align-items: center; }
-.wrap { flex-wrap: wrap; }
-.gap { gap: 8px; }
-.space-between { justify-content: space-between; }
-.top-space { margin-top: 12px; }
-.screen { display: none; }
-.screen.active { display: block; }
-.progress-wrap { margin-top: 4px; width: 100%; height: 8px; background: #e5edf9; border-radius: 999px; overflow: hidden; }
-.progress-bar { height: 100%; width: 0%; background: #2563eb; transition: width .2s ease; }
-.slider-wrap { margin-top: 8px; }
-.slider-wrap input[type="range"] { width: 100%; }
-.badge { padding: 5px 8px; border-radius: 999px; background: #e8f0ff; color: #2563eb; font-size: 12px; font-weight: 600; }
-.label { font-size: 12px; color: #50627d; margin-bottom: 4px; }
-.answer-row { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
-.jp-text, .en-text { font-size: 18px; line-height: 1.35; word-break: break-word; min-height: 40px; }
-.ex-text { font-size: 12px; line-height: 1.45; color: #36485f; min-height: 24px; }
-.hidden-text { letter-spacing: .12em; color: #7a8ea8; }
-.control-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-.settings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
-.settings-grid label { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 10px; background: #f7faff; border-radius: 12px; }
-.settings-grid input[type="number"] { width: 84px; padding: 5px; border-radius: 8px; border: 1px solid #cdd8ea; }
-.text-input { flex: 1; min-width: 220px; padding: 10px 12px; border: 1px solid #cdd8ea; border-radius: 12px; font-size: 14px; }
-.list { display: grid; gap: 8px; }
-.list-item { padding: 12px; border-radius: 14px; background: #fff; box-shadow: 0 6px 18px rgba(26,45,74,.06); }
-.list-item-header { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
-.list-item-jp { font-size: 16px; line-height: 1.5; margin-bottom: 6px; }
-.list-item-en { font-size: 13px; color: #4b5f79; }
-.small-note { font-size: 12px; line-height: 1.45; color: #4b5f79; }
-.dataset-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
-.dataset-btn { border: 1px solid #cdd8ea; background: #fff; color: #18212f; border-radius: 999px; padding: 7px 10px; font-size: 13px; cursor: pointer; }
-.dataset-btn.active { background: #2563eb; color: white; border-color: #2563eb; }
-.dataset-manager { display: grid; gap: 8px; }
-.dataset-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; padding: 10px; border-radius: 12px; background: #f7faff; }
-.dataset-meta { display: grid; gap: 3px; }
-.dataset-name { font-weight: 700; }
-.dataset-sub { font-size: 12px; color: #4b5f79; }
-.danger-btn { border: 1px solid #efb4b4; background: #fff6f6; color: #9f1d1d; border-radius: 10px; padding: 7px 10px; cursor: pointer; }
-.audio-status-wrap { display: grid; gap: 2px; margin-top: 6px; }
-@media (max-width: 720px) {
-  .app { padding: 6px; }
-  h1 { font-size: 18px; }
-  .card { padding: 8px; margin-bottom: 6px; }
-  .jp-text, .en-text { font-size: 17px; min-height: 36px; }
-  .ex-text { font-size: 11px; min-height: 20px; }
-  .control-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
-  button, .tab-btn, input[type="file"]::file-selector-button { padding: 6px 7px; font-size: 12px; }
-  .settings-grid { grid-template-columns: 1fr; gap: 6px; }
-}
 
-
-.lang-select {
-  min-width: 180px;
-  max-width: 220px;
-}
-select.text-input {
-  appearance: auto;
-  background: #fff;
-}
-
-
-.folder-path-input {
-  min-width: 320px;
-}
-.folder-select-wrap {
-  min-width: 180px;
-}
-.folder-group {
-  background: #f7faff;
-  border-radius: 14px;
-  padding: 8px;
-}
-.folder-group + .folder-group {
-  margin-top: 8px;
-}
-.folder-group summary {
-  cursor: pointer;
-  list-style: none;
+/* iPhoneでもフォルダと出題言語を横並びに保つ */
+.folder-select-row {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
   gap: 8px;
-  padding: 8px 10px;
-  background: #eef4ff;
-  border-radius: 12px;
-  font-weight: 700;
+  flex-wrap: nowrap;
+  align-items: flex-end;
 }
-.folder-group summary::-webkit-details-marker {
-  display: none;
+.folder-select-row > .folder-select-wrap,
+.folder-select-row > div {
+  flex: 1 1 0;
+  min-width: 0;
 }
-.folder-title {
-  font-size: 15px;
+.folder-select-row .text-input,
+.folder-select-row .lang-select {
+  width: 100%;
+  min-width: 0;
 }
-.folder-meta {
-  font-size: 12px;
-  color: #4b5f79;
-  font-weight: 600;
+
+/* 日本語・答え表示をより太く見やすく */
+.jp-text,
+.en-text {
+  font-family: "Arial", "Helvetica Neue", Helvetica, "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+  font-weight: 900;
+  color: #0f172a;
+  text-shadow: 0 0 0.01px currentColor;
+  -webkit-text-stroke: 0.15px transparent;
 }
-.folder-body {
-  display: grid;
-  gap: 8px;
-  margin-top: 8px;
+
+.hidden-text {
+  font-weight: 900;
+  color: #475569;
 }
+
 @media (max-width: 720px) {
-  .folder-path-input {
-    min-width: 100%;
+  .folder-select-row {
+    flex-wrap: nowrap;
+    gap: 6px;
   }
-  .folder-select-wrap {
-    width: 100%;
+  .folder-select-row > .folder-select-wrap,
+  .folder-select-row > div {
+    width: 50%;
+  }
+  .folder-select-row .label {
+    font-size: 12px;
+    margin-bottom: 4px;
+  }
+  .folder-select-row .text-input,
+  .folder-select-row .lang-select {
+    padding: 8px 8px;
+    font-size: 14px;
   }
 }
